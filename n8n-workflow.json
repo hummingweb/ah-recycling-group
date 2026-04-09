@@ -1,0 +1,149 @@
+{
+  "name": "AH Recycling Group — Form to Sheets + Emails",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "OPTIONS",
+        "path": "ah-recycling-enquiry",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "CORS Preflight (OPTIONS)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              { "name": "Access-Control-Allow-Origin", "value": "*" },
+              { "name": "Access-Control-Allow-Methods", "value": "POST, OPTIONS" },
+              { "name": "Access-Control-Allow-Headers", "value": "Content-Type" }
+            ]
+          }
+        }
+      },
+      "name": "CORS Preflight Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ah-recycling-enquiry",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Webhook — Receive Form",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [480, 520]
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\n\nreturn [{\n  json: {\n    first_name:   (body.first_name   || '').trim(),\n    last_name:    (body.last_name    || '').trim(),\n    full_name:    ((body.first_name || '') + ' ' + (body.last_name || '')).trim(),\n    email:        (body.email        || '').trim(),\n    phone:        (body.phone        || '').trim(),\n    interest:     (body.interest     || '').trim(),\n    message:      (body.message      || '').trim(),\n    source:       (body.source       || 'AH Recycling Group Landing Page').trim(),\n    submitted_at: body.submitted_at  || new Date().toISOString()\n  }\n}];"
+      },
+      "name": "Format Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [720, 520]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": { "__rl": true, "value": "REPLACE_WITH_GOOGLE_SHEET_URL", "mode": "url" },
+        "sheetName": { "__rl": true, "value": "Enquiries", "mode": "name" },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "first_name":   "={{ $json.first_name }}",
+            "last_name":    "={{ $json.last_name }}",
+            "email":        "={{ $json.email }}",
+            "phone":        "={{ $json.phone }}",
+            "interest":     "={{ $json.interest }}",
+            "message":      "={{ $json.message }}",
+            "source":       "={{ $json.source }}",
+            "submitted at": "={{ $now }}"
+          }
+        }
+      },
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [960, 520]
+    },
+    {
+      "parameters": {
+        "fromEmail": "emma@hummingweb.com.au",
+        "toEmail": "{{ $json.email }}",
+        "subject": "Thank you for your enquiry — AH Recycling Group",
+        "emailType": "html",
+        "html": "<!DOCTYPE html><html><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><style>@media only screen and (max-width:620px){.wrapper{padding:20px 0!important}.main{border-radius:0!important}.header-pad{padding:24px 20px!important}.hero-title{font-size:24px!important}.body-pad{padding:24px 20px!important}.card-td{display:block!important;width:100%!important;padding:6px 0!important}.footer-pad{padding:20px!important}.footer-right{display:none!important}}</style></head><body style='margin:0;padding:0;background:#f4f4f4;font-family:Arial,Helvetica,sans-serif'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0' style='background:#f4f4f4'><tr><td class='wrapper' style='padding:40px 20px'><table role='presentation' class='main' width='100%' cellpadding='0' cellspacing='0' border='0' style='max-width:600px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.06)'><tr><td class='header-pad' style='background:linear-gradient(135deg,#1A1A1A 0%,#2d0a0d 100%);padding:36px 40px;text-align:center'><p style='margin:0 0 8px;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.6)'>AH Recycling Group</p><h1 class='hero-title' style='margin:0;font-size:28px;font-weight:800;color:#ffffff'>Thank You for Your Enquiry</h1></td></tr><tr><td style='height:4px;background:linear-gradient(90deg,#C41E2A,#E84855,#C41E2A)'></td></tr><tr><td class='body-pad' style='padding:36px 40px'><p style='margin:0 0 16px;font-size:15px;color:#1A1A1A;line-height:1.7'>Hi {{ $json.first_name }},</p><p style='margin:0 0 16px;font-size:14px;color:#666;line-height:1.7'>Thank you for booking a free clothing collection with AH Recycling Group! We have received your request and a member of our team will be in touch shortly to confirm your collection details.</p><p style='margin:0 0 24px;font-size:14px;color:#666;line-height:1.7'>Your donations will be sent to over 35 countries in North Africa and the Middle East, where they will be reworn, reused, or recycled into cleaning materials. Every bag makes a difference!</p><p style='margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#C41E2A'>What Happens Next</p><table role='presentation' cellpadding='0' cellspacing='0' border='0' width='100%'><tr><td width='50%' valign='top' class='card-td' style='padding:6px'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0' style='background:#FFF5F5;border-radius:10px;border:1px solid #FECACA'><tr><td style='padding:16px'><p style='margin:0 0 4px;font-size:11px;font-weight:700;color:#C41E2A;text-transform:uppercase;letter-spacing:1px'>Step 1</p><p style='margin:0;font-size:13px;color:#1A1A1A;line-height:1.5'>We confirm your collection date and time via phone or text.</p></td></tr></table></td><td width='50%' valign='top' class='card-td' style='padding:6px'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0' style='background:#FFF5F5;border-radius:10px;border:1px solid #FECACA'><tr><td style='padding:16px'><p style='margin:0 0 4px;font-size:11px;font-weight:700;color:#C41E2A;text-transform:uppercase;letter-spacing:1px'>Step 2</p><p style='margin:0;font-size:13px;color:#1A1A1A;line-height:1.5'>Leave your bags at the front door on collection day. We handle the rest!</p></td></tr></table></td></tr></table><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0' style='margin-top:24px'><tr><td style='height:1px;background:#eee'></td></tr></table><p style='margin:24px 0 0;font-size:13px;color:#666;line-height:1.6'>Questions? Email us at <a href='mailto:erin@ahrecyclinggroup.com' style='color:#C41E2A;font-weight:600'>erin@ahrecyclinggroup.com</a> or call <strong>0423 509 733</strong>.</p><p style='margin:16px 0 0;font-size:13px;color:#666'>Warm regards,<br><strong style='color:#1A1A1A'>The AH Recycling Team</strong></p></td></tr><tr><td class='footer-pad' style='background:#FAFAFA;padding:24px 40px;text-align:center;border-top:1px solid #eee'><p style='margin:0;font-size:11px;color:#999'>&copy; 2025 AH Recycling Group &middot; Melbourne, VIC, Australia</p></td></tr></table></td></tr></table></body></html>",
+        "options": {
+          "appendAttribution": false,
+          "replyTo": "erin@ahrecyclinggroup.com"
+        }
+      },
+      "name": "Send Acknowledgement to Lead",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "credentials": { "smtp": { "id": "gSZ2vTqygUX3Nk1P", "name": "Emma- HW" } },
+      "position": [1200, 420]
+    },
+    {
+      "parameters": {
+        "fromEmail": "emma@hummingweb.com.au",
+        "toEmail": "erin@ahrecyclinggroup.com",
+        "subject": "New Enquiry from {{ $json.first_name }} {{ $json.last_name }}",
+        "emailType": "html",
+        "html": "<!DOCTYPE html><html><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><style>@media only screen and (max-width:620px){.wrapper{padding:20px 0!important}.main{border-radius:0!important}.header-pad{padding:24px 20px!important}.body-pad{padding:24px 20px!important}.footer-pad{padding:20px!important}}</style></head><body style='margin:0;padding:0;background:#f4f4f4;font-family:Arial,Helvetica,sans-serif'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0' style='background:#f4f4f4'><tr><td class='wrapper' style='padding:40px 20px'><table role='presentation' class='main' width='100%' cellpadding='0' cellspacing='0' border='0' style='max-width:600px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.06)'><tr><td class='header-pad' style='background:linear-gradient(135deg,#1A1A1A 0%,#2d0a0d 100%);padding:36px 40px'><p style='margin:0 0 4px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5)'>AH Recycling Group</p><h1 style='margin:0;font-size:22px;font-weight:800;color:#fff'>New Lead Notification</h1></td></tr><tr><td style='height:4px;background:linear-gradient(90deg,#C41E2A,#E84855,#C41E2A)'></td></tr><tr><td class='body-pad' style='padding:36px 40px'><p style='margin:0 0 20px;font-size:14px;color:#666;line-height:1.6'>A new collection enquiry has been submitted from the landing page.</p><table role='presentation' cellpadding='0' cellspacing='0' border='0' width='100%' style='border:1px solid #E2E8F0;border-radius:10px;overflow:hidden'><tr><td width='38%' style='padding:12px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0'><p style='margin:0;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#94A3B8'>First Name</p></td><td style='padding:12px 14px;background:#fff;border-bottom:1px solid #E2E8F0'><p style='margin:0;font-size:13px;color:#0F172A'>{{ $json.first_name }}</p></td></tr><tr><td width='38%' style='padding:12px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0'><p style='margin:0;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#94A3B8'>Last Name</p></td><td style='padding:12px 14px;background:#fff;border-bottom:1px solid #E2E8F0'><p style='margin:0;font-size:13px;color:#0F172A'>{{ $json.last_name }}</p></td></tr><tr><td width='38%' style='padding:12px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0'><p style='margin:0;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#94A3B8'>Email</p></td><td style='padding:12px 14px;background:#fff;border-bottom:1px solid #E2E8F0'><p style='margin:0;font-size:13px;color:#0F172A'>{{ $json.email }}</p></td></tr><tr><td width='38%' style='padding:12px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0'><p style='margin:0;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#94A3B8'>Phone</p></td><td style='padding:12px 14px;background:#fff;border-bottom:1px solid #E2E8F0'><p style='margin:0;font-size:13px;color:#0F172A'>{{ $json.phone }}</p></td></tr><tr><td width='38%' style='padding:12px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0'><p style='margin:0;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#94A3B8'>Details</p></td><td style='padding:12px 14px;background:#fff;border-bottom:1px solid #E2E8F0'><p style='margin:0;font-size:13px;color:#0F172A'>{{ $json.interest }}</p></td></tr><tr><td width='38%' style='padding:12px 14px;background:#F8FAFC'><p style='margin:0;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#94A3B8'>Message</p></td><td style='padding:12px 14px;background:#fff'><p style='margin:0;font-size:13px;color:#0F172A'>{{ $json.message }}</p></td></tr></table><table role='presentation' width='100%' style='margin-top:20px;background:#FFF5F5;border-left:3px solid #C41E2A;border-radius:0 8px 8px 0'><tr><td style='padding:14px 18px'><p style='margin:0;font-size:12px;color:#9B1720;line-height:1.65'><strong>Action required:</strong> Please follow up within 1 business day.<br>Reply to <a href='mailto:{{ $json.email }}' style='color:#C41E2A;font-weight:700'>{{ $json.email }}</a> or call <strong>{{ $json.phone }}</strong>.</p></td></tr></table></td></tr><tr><td class='footer-pad' style='background:#FAFAFA;padding:24px 40px;text-align:center;border-top:1px solid #eee'><p style='margin:0;font-size:11px;color:#999'>&copy; 2025 AH Recycling Group &middot; Melbourne, VIC, Australia</p></td></tr></table></td></tr></table></body></html>",
+        "options": {
+          "appendAttribution": false,
+          "replyTo": "{{ $json.email }}"
+        }
+      },
+      "name": "Send Notification to Admin",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "credentials": { "smtp": { "id": "gSZ2vTqygUX3Nk1P", "name": "Emma- HW" } },
+      "position": [1200, 620]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"status\": \"ok\" }",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              { "name": "Access-Control-Allow-Origin", "value": "*" }
+            ]
+          }
+        }
+      },
+      "name": "Respond OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1440, 520]
+    }
+  ],
+  "connections": {
+    "CORS Preflight (OPTIONS)": { "main": [[{ "node": "CORS Preflight Response", "type": "main", "index": 0 }]] },
+    "Webhook — Receive Form": { "main": [[{ "node": "Format Data", "type": "main", "index": 0 }]] },
+    "Format Data": { "main": [[{ "node": "Save to Google Sheets", "type": "main", "index": 0 }]] },
+    "Save to Google Sheets": {
+      "main": [[
+        { "node": "Send Acknowledgement to Lead", "type": "main", "index": 0 },
+        { "node": "Send Notification to Admin", "type": "main", "index": 0 }
+      ]]
+    },
+    "Send Acknowledgement to Lead": { "main": [[{ "node": "Respond OK", "type": "main", "index": 0 }]] },
+    "Send Notification to Admin": { "main": [[{ "node": "Respond OK", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "active": false
+}

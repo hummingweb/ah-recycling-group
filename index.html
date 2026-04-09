@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AH Recycling Group | Free Clothing Collection Melbourne</title>
+<meta name="description" content="AH Recycling Group offers free statewide home collection of clothing donations across Melbourne & Victoria. Give your clothes a Second Life.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#C41E2A;
+  --red-dark:#9B1720;
+  --red-light:#E84855;
+  --black:#1A1A1A;
+  --dark:#0D0D0D;
+  --gray:#333;
+  --gray-light:#666;
+  --gray-muted:#999;
+  --white:#FFFFFF;
+  --off-white:#F5F5F5;
+  --cream:#FAFAFA;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--black);background:var(--white);overflow-x:hidden}
+
+/* Canvas background */
+#bgCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.04}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;width:100%;z-index:100;background:rgba(13,13,13,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(196,30,42,0.2);padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:70px}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{width:40px;height:40px;background:var(--red);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--white);font-size:16px}
+.nav-logo-text{font-weight:700;font-size:18px;color:var(--white);letter-spacing:-0.5px}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:14px;font-weight:500;transition:color 0.3s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{background:var(--red);color:var(--white)!important;padding:10px 24px;border-radius:8px;font-weight:600;transition:background 0.3s,transform 0.2s}
+.nav-cta:hover{background:var(--red-dark);transform:translateY(-1px)}
+
+/* Mobile menu */
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+.nav-hamburger span{display:block;width:24px;height:2px;background:var(--white);transition:transform 0.3s,opacity 0.3s}
+.nav-hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-hamburger.active span:nth-child(2){opacity:0}
+.nav-hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;top:70px;left:0;width:100%;background:rgba(13,13,13,0.98);padding:20px 40px;flex-direction:column;gap:16px;z-index:99}
+.mobile-menu.active{display:flex}
+.mobile-menu a{color:rgba(255,255,255,0.85);text-decoration:none;font-size:16px;font-weight:500;padding:8px 0}
+
+/* HERO */
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;padding:120px 60px 80px;background:linear-gradient(135deg,var(--dark) 0%,#1a0a0c 50%,var(--dark) 100%)}
+.hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(196,30,42,0.15);border:1px solid rgba(196,30,42,0.3);padding:8px 16px;border-radius:100px;font-size:13px;font-weight:600;color:var(--red-light);margin-bottom:20px}
+.hero-badge-dot{width:8px;height:8px;background:var(--red);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.hero h1{font-size:52px;font-weight:900;color:var(--white);line-height:1.1;letter-spacing:-2px;margin-bottom:20px}
+.hero h1 span{color:var(--red)}
+.hero-sub{font-size:18px;color:rgba(255,255,255,0.65);line-height:1.7;margin-bottom:36px;max-width:480px}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{background:var(--red);color:var(--white);padding:16px 32px;border-radius:10px;text-decoration:none;font-weight:700;font-size:15px;transition:all 0.3s;display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer}
+.btn-primary:hover{background:var(--red-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(196,30,42,0.3)}
+.btn-secondary{background:transparent;color:var(--white);padding:16px 32px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid rgba(255,255,255,0.2);transition:all 0.3s}
+.btn-secondary:hover{border-color:rgba(255,255,255,0.5);background:rgba(255,255,255,0.05)}
+.hero-img{position:relative;display:flex;justify-content:center;align-items:center}
+.hero-img img{width:100%;max-width:500px;border-radius:20px;object-fit:cover;box-shadow:0 24px 64px rgba(0,0,0,0.4)}
+.hero-img-badge{position:absolute;bottom:20px;left:20px;background:rgba(13,13,13,0.9);backdrop-filter:blur(8px);padding:14px 20px;border-radius:12px;border:1px solid rgba(196,30,42,0.3)}
+.hero-img-badge p{font-size:12px;color:var(--gray-muted);margin-bottom:4px}
+.hero-img-badge strong{font-size:20px;color:var(--white);font-weight:800}
+
+/* STATS */
+.stats{position:relative;z-index:1;background:var(--dark);padding:60px;border-top:1px solid rgba(196,30,42,0.15);border-bottom:1px solid rgba(196,30,42,0.15)}
+.stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.stat{text-align:center;opacity:0;transform:translateY(20px);transition:all 0.6s ease}
+.stat.vis{opacity:1;transform:translateY(0)}
+.stat-num{font-size:42px;font-weight:900;color:var(--red);letter-spacing:-2px;margin-bottom:4px}
+.stat-label{font-size:13px;color:rgba(255,255,255,0.5);font-weight:500;text-transform:uppercase;letter-spacing:1.5px}
+
+/* FEATURES (What We Accept) */
+.features{position:relative;z-index:1;padding:100px 60px;background:var(--cream)}
+.section-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(196,30,42,0.08);padding:8px 16px;border-radius:100px;font-size:12px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px}
+.section-title{font-size:40px;font-weight:900;color:var(--black);letter-spacing:-1.5px;margin-bottom:12px}
+.section-sub{font-size:16px;color:var(--gray-light);max-width:560px;line-height:1.7;margin-bottom:60px}
+.features-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.feat-item{background:var(--white);border-radius:16px;padding:32px;border:1px solid rgba(0,0,0,0.06);transition:all 0.3s;opacity:0;transform:translateY(20px)}
+.feat-item.vis{opacity:1;transform:translateY(0)}
+.feat-item:hover{border-color:rgba(196,30,42,0.2);box-shadow:0 8px 32px rgba(0,0,0,0.06);transform:translateY(-4px)}
+.feat-icon{width:48px;height:48px;background:rgba(196,30,42,0.08);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:16px}
+.feat-item h3{font-size:17px;font-weight:700;color:var(--black);margin-bottom:8px}
+.feat-item p{font-size:14px;color:var(--gray-light);line-height:1.6}
+
+/* HOW IT WORKS */
+.how{position:relative;z-index:1;padding:100px 60px;background:var(--white)}
+.how-inner{max-width:1000px;margin:0 auto}
+.how-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:60px}
+.how-step{text-align:center;position:relative;opacity:0;transform:translateY(20px);transition:all 0.6s ease}
+.how-step.vis{opacity:1;transform:translateY(0)}
+.how-step-num{width:56px;height:56px;background:var(--red);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;margin:0 auto 20px}
+.how-step h3{font-size:18px;font-weight:700;color:var(--black);margin-bottom:8px}
+.how-step p{font-size:14px;color:var(--gray-light);line-height:1.7}
+.how-connector{display:none}
+
+/* TESTIMONIAL */
+.testimonial{position:relative;z-index:1;padding:80px 60px;background:var(--dark)}
+.test-inner{max-width:700px;margin:0 auto;text-align:center}
+.test-stars{font-size:28px;margin-bottom:20px;color:var(--red)}
+.test-quote{font-size:22px;color:var(--white);font-weight:500;line-height:1.7;font-style:italic;margin-bottom:24px}
+.test-author{font-size:14px;color:var(--gray-muted);font-weight:500}
+.test-author strong{color:var(--white)}
+
+/* CONTACT FORM */
+.contact{position:relative;z-index:1;padding:100px 60px;background:var(--cream)}
+.contact-inner{max-width:700px;margin:0 auto}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:13px;font-weight:600;color:var(--gray);text-transform:uppercase;letter-spacing:0.5px}
+.form-group input,.form-group select,.form-group textarea{padding:14px 16px;border:1px solid rgba(0,0,0,0.1);border-radius:10px;font-size:15px;font-family:'Inter',sans-serif;transition:border-color 0.3s;background:var(--white);color:var(--black)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--red)}
+.form-group textarea{resize:vertical;min-height:100px}
+.form-submit{margin-top:24px;display:flex;justify-content:center}
+.form-submit .btn-primary{padding:16px 48px;font-size:16px;width:100%}
+.form-msg{text-align:center;margin-top:16px;font-size:14px;font-weight:500;display:none}
+.form-msg.success{color:#16a34a;display:block}
+.form-msg.error{color:var(--red);display:block}
+
+/* FOOTER */
+.footer{position:relative;z-index:1;background:var(--dark);padding:40px 60px;border-top:1px solid rgba(196,30,42,0.15)}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-left{display:flex;flex-direction:column;gap:6px}
+.footer-left p{font-size:13px;color:var(--gray-muted)}
+.footer-left a{color:var(--red-light);text-decoration:none}
+.footer-right{font-size:12px;color:rgba(255,255,255,0.3)}
+
+/* SCROLL REVEAL */
+.stat,.feat-item,.how-step{opacity:0;transform:translateY(20px);transition:all 0.6s ease}
+.stat.vis,.feat-item.vis,.how-step.vis{opacity:1;transform:translateY(0)}
+
+/* MOBILE */
+@media(max-width:800px){
+  .nav{padding:0 20px}
+  .nav-links{display:none}
+  .nav-hamburger{display:flex}
+  .hero{padding:100px 24px 60px}
+  .hero-inner{grid-template-columns:1fr;gap:40px;text-align:center}
+  .hero h1{font-size:36px}
+  .hero-sub{margin:0 auto 32px;font-size:16px}
+  .hero-btns{justify-content:center}
+  .hero-img{order:-1}
+  .hero-img img{max-width:280px}
+  .hero-img-badge{bottom:10px;left:50%;transform:translateX(-50%)}
+  .stats{padding:40px 24px}
+  .stats-inner{grid-template-columns:1fr 1fr;gap:24px}
+  .stat-num{font-size:32px}
+  .features{padding:60px 24px}
+  .features-grid{grid-template-columns:1fr}
+  .section-title{font-size:30px}
+  .how{padding:60px 24px}
+  .how-steps{grid-template-columns:1fr;gap:32px}
+  .testimonial{padding:60px 24px}
+  .test-quote{font-size:18px}
+  .contact{padding:60px 24px}
+  .form-grid{grid-template-columns:1fr}
+  .footer{padding:30px 24px}
+  .footer-inner{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<canvas id="bgCanvas"></canvas>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">AH</div>
+    <span class="nav-logo-text">AH Recycling Group</span>
+  </a>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#how">How It Works</a>
+    <a href="#accept">What We Accept</a>
+    <a href="#contact" class="nav-cta">Book a Collection</a>
+  </div>
+  <div class="nav-hamburger" onclick="this.classList.toggle('active');document.querySelector('.mobile-menu').classList.toggle('active')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="#home" onclick="closeMobile()">Home</a>
+  <a href="#how" onclick="closeMobile()">How It Works</a>
+  <a href="#accept" onclick="closeMobile()">What We Accept</a>
+  <a href="#contact" onclick="closeMobile()">Book a Collection</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge"><span class="hero-badge-dot"></span> Free Statewide Collection</div>
+      <h1>Give Your Clothes a <span>Second Life</span></h1>
+      <p class="hero-sub">Melbourne's trusted clothing recycling service. We collect your pre-loved clothing, shoes and textiles for free — giving them a second life across 35+ countries.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Book Free Collection <span>&rarr;</span></a>
+        <a href="#how" class="btn-secondary">How It Works</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="product.jpg" alt="AH Recycling Group clothing collection">
+      <div class="hero-img-badge">
+        <p>Trusted by</p>
+        <strong>13,000+ Families</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-inner">
+    <div class="stat">
+      <div class="stat-num">35+</div>
+      <div class="stat-label">Countries Reached</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Recycled or Reused</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">13K+</div>
+      <div class="stat-label">Happy Families</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">90%</div>
+      <div class="stat-label">Recommend Us</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="how-inner">
+    <div class="section-tag">Simple Process</div>
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">Three simple steps to declutter your home and make a difference. Our free collection service has no limits on bags.</p>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="how-step-num">1</div>
+        <h3>Book Your Collection</h3>
+        <p>Fill out our quick form or message us on Facebook, Instagram, or text 0423 509 733. Pick a date that works for you.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step-num">2</div>
+        <h3>Pack Your Donations</h3>
+        <p>Bag up your clothing, shoes, linen, bags and soft toys. Any condition is accepted — no sorting required.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step-num">3</div>
+        <h3>We Collect For Free</h3>
+        <p>Leave bags at your front door. Our team picks them up and ensures 100% is recycled, reused, or reworn across 35+ countries.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES (What We Accept) -->
+<section class="features" id="accept">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-tag">What We Accept</div>
+    <h2 class="section-title">Everything Gets a Second Life</h2>
+    <p class="section-sub">We accept a wide range of textiles in any condition. Nothing goes to waste — items are reworn, reused, or converted into cleaning materials.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feat-item">
+      <div class="feat-icon">&#128085;</div>
+      <h3>All Clothing</h3>
+      <p>Every type of clothing in any condition — casual wear, work clothes, formal wear, activewear and more.</p>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">&#128094;</div>
+      <h3>Shoes & Footwear</h3>
+      <p>All shoes accepted including sneakers, boots, heels, sandals and thongs. Pairs or singles.</p>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">&#128092;</div>
+      <h3>Bags & Backpacks</h3>
+      <p>Handbags, duffel bags, backpacks, tote bags, travel bags and luggage of all kinds.</p>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">&#127968;</div>
+      <h3>Linen & Bedding</h3>
+      <p>Doonas, sheets, pillows, towels, blankets, curtains and all other household linen.</p>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">&#129528;</div>
+      <h3>Soft Toys</h3>
+      <p>Stuffed animals, plush toys, dolls and all soft toys find loving new homes overseas.</p>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">&#127941;</div>
+      <h3>Uniforms & Sportswear</h3>
+      <p>School, sporting and club uniforms, plus underwear, bras, nightwear, socks and sportswear.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="test-inner">
+    <div class="test-stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+    <p class="test-quote">"Such an amazing service! The team picked up 12 bags of clothing from our front door completely free. It feels great knowing everything gets reused and nothing goes to landfill."</p>
+    <p class="test-author"><strong>Satisfied Customer</strong> &mdash; Melbourne, VIC</p>
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-tag">Get Started</div>
+    <h2 class="section-title">Book Your Free Collection</h2>
+    <p class="section-sub">Fill out the form below and our team will be in touch to confirm your collection. No limits on bags!</p>
+    <form id="contactForm" class="form-grid" onsubmit="return submitForm(event)">
+      <div class="form-group">
+        <label for="first_name">First Name *</label>
+        <input type="text" id="first_name" name="first_name" required placeholder="Your first name">
+      </div>
+      <div class="form-group">
+        <label for="last_name">Last Name *</label>
+        <input type="text" id="last_name" name="last_name" required placeholder="Your last name">
+      </div>
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" required placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone *</label>
+        <input type="tel" id="phone" name="phone" required placeholder="0400 000 000">
+      </div>
+      <div class="form-group">
+        <label for="suburb">Suburb</label>
+        <input type="text" id="suburb" name="suburb" placeholder="Your suburb">
+      </div>
+      <div class="form-group">
+        <label for="bags">Number of Bags (approx)</label>
+        <select id="bags" name="bags">
+          <option value="">Select...</option>
+          <option value="1-3">1 - 3 bags</option>
+          <option value="4-6">4 - 6 bags</option>
+          <option value="7-10">7 - 10 bags</option>
+          <option value="10+">10+ bags</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label for="preferred_date">Preferred Collection Date</label>
+        <input type="date" id="preferred_date" name="preferred_date">
+      </div>
+      <div class="form-group full">
+        <label for="message">Message (optional)</label>
+        <textarea id="message" name="message" placeholder="Any special instructions or questions..."></textarea>
+      </div>
+      <div class="form-group full form-submit">
+        <button type="submit" class="btn-primary" id="submitBtn">Book My Free Collection <span>&rarr;</span></button>
+      </div>
+    </form>
+    <div id="formMsg" class="form-msg"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <p><strong style="color:var(--white)">AH Recycling Group</strong></p>
+      <p>Melbourne, VIC, Australia 3076</p>
+      <p><a href="mailto:erin@ahrecyclinggroup.com">erin@ahrecyclinggroup.com</a> &middot; <a href="tel:0423509733">0423 509 733</a></p>
+    </div>
+    <div class="footer-right">&copy; 2025 AH Recycling Group. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+/* ---- Canvas Background ---- */
+var canvas = document.getElementById('bgCanvas');
+var ctx = canvas.getContext('2d');
+var particles = [];
+var particleCount = 60;
+
+function resizeCanvas(){
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+function createParticle(){
+  return {
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    vx: (Math.random() - 0.5) * 0.5,
+    vy: (Math.random() - 0.5) * 0.5,
+    radius: Math.random() * 2 + 1,
+    opacity: Math.random() * 0.5 + 0.1
+  };
+}
+
+function initParticles(){
+  particles = [];
+  for(var i = 0; i < particleCount; i++){
+    particles.push(createParticle());
+  }
+}
+
+function drawParticles(){
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for(var i = 0; i < particles.length; i++){
+    var p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    if(p.x < 0 || p.x > canvas.width) p.vx *= -1;
+    if(p.y < 0 || p.y > canvas.height) p.vy *= -1;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(196,30,42,' + p.opacity + ')';
+    ctx.fill();
+    for(var j = i + 1; j < particles.length; j++){
+      var p2 = particles[j];
+      var dx = p.x - p2.x;
+      var dy = p.y - p2.y;
+      var dist = Math.sqrt(dx * dx + dy * dy);
+      if(dist < 120){
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.strokeStyle = 'rgba(196,30,42,' + (0.15 * (1 - dist / 120)) + ')';
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawParticles);
+}
+
+resizeCanvas();
+initParticles();
+drawParticles();
+window.addEventListener('resize', function(){ resizeCanvas(); initParticles(); });
+
+/* ---- Scroll Reveal ---- */
+var observer = new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+    if(entry.isIntersecting){
+      entry.target.classList.add('vis');
+    }
+  });
+}, {threshold: 0.15});
+
+document.querySelectorAll('.stat, .feat-item, .how-step').forEach(function(el){
+  observer.observe(el);
+});
+
+/* ---- Mobile Menu ---- */
+function closeMobile(){
+  document.querySelector('.nav-hamburger').classList.remove('active');
+  document.querySelector('.mobile-menu').classList.remove('active');
+}
+
+/* ---- Form Submission ---- */
+function submitForm(e){
+  e.preventDefault();
+  var btn = document.getElementById('submitBtn');
+  var msg = document.getElementById('formMsg');
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+  msg.className = 'form-msg';
+  msg.style.display = 'none';
+
+  var payload = {
+    first_name: document.getElementById('first_name').value,
+    last_name: document.getElementById('last_name').value,
+    email: document.getElementById('email').value,
+    phone: document.getElementById('phone').value,
+    interest: document.getElementById('suburb').value + ' | ' + document.getElementById('bags').value + ' bags | Date: ' + document.getElementById('preferred_date').value,
+    message: document.getElementById('message').value,
+    submitted_at: new Date().toISOString(),
+    source: 'AH Recycling Group Landing Page'
+  };
+
+  var webhookUrl = 'https://n8n.hummingweb.com.au/webhook/ah-recycling-enquiry';
+
+  fetch(webhookUrl, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(payload)
+  })
+  .then(function(r){
+    showSuccess();
+  })
+  .catch(function(){
+    fetch(webhookUrl, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload),
+      mode: 'no-cors'
+    })
+    .then(function(){
+      showSuccess();
+    })
+    .catch(function(){
+      window.location.href = 'mailto:erin@ahrecyclinggroup.com?subject=Collection%20Request&body=' +
+        encodeURIComponent('Name: ' + payload.first_name + ' ' + payload.last_name +
+        '\nEmail: ' + payload.email + '\nPhone: ' + payload.phone +
+        '\nSuburb: ' + document.getElementById('suburb').value +
+        '\nBags: ' + document.getElementById('bags').value +
+        '\nPreferred Date: ' + document.getElementById('preferred_date').value +
+        '\nMessage: ' + payload.message);
+    });
+  });
+  return false;
+}
+
+function showSuccess(){
+  var btn = document.getElementById('submitBtn');
+  var msg = document.getElementById('formMsg');
+  btn.textContent = 'Sent!';
+  msg.textContent = 'Thank you! We\'ll be in touch shortly to confirm your collection.';
+  msg.className = 'form-msg success';
+  msg.style.display = 'block';
+  document.getElementById('contactForm').reset();
+  setTimeout(function(){
+    btn.disabled = false;
+    btn.innerHTML = 'Book My Free Collection <span>&rarr;</span>';
+  }, 4000);
+}
+</script>
+</body>
+</html>
